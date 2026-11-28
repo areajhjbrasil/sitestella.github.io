@@ -854,17 +854,19 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 16px;
+      padding: 11px 16px;
       border-radius: var(--radius);
-      background-color: #0b2249;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background-color: #15803d;
+      border: 1px solid rgba(74, 222, 128, 0.45);
       color: #ffffff;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 10px 25px rgba(2, 6, 23, 0.45);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
 
     .wa-float:hover {
-      background-color: var(--accent);
-      border-color: rgba(125, 211, 252, 0.6);
+      background-color: #166534;
+      border-color: rgba(134, 239, 172, 0.7);
+      transform: translateY(-1px);
     }
 
     /* Modals */
@@ -974,10 +976,10 @@
         <a href="#como-funciona">Como funciona</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
-      <button type="button" class="btn btn-primary btn-sm" onclick="openWhatsAppModal('Atendimento geral')">
+      <a href="#whatsapp" data-wa-topic="Atendimento geral" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" onclick="prepareWhatsAppLink(this, 'Atendimento geral')">
         <span>Falar com a equipe</span>
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </button>
+      </a>
     </div>
   </header>
 
@@ -996,10 +998,10 @@
           <p class="hero-lead">Emissão de 2ª via de boleto, adiantamento de parcela e quitação de contrato com atendimento rápido e orientação personalizada.</p>
 
           <div class="hero-actions">
-            <button type="button" class="btn btn-primary" onclick="openWhatsAppModal('Atendimento rápido')">
+            <a href="#whatsapp" data-wa-topic="Atendimento rápido" target="_blank" rel="noopener noreferrer" class="btn btn-primary" onclick="prepareWhatsAppLink(this, 'Atendimento rápido')">
               <span>Falar com a equipe</span>
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
+            </a>
             <a href="#servicos" class="btn btn-outline">
               <span>Ver soluções</span>
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1019,7 +1021,7 @@
           </div>
 
           <div class="quick-list">
-            <button type="button" class="quick-item" onclick="openWhatsAppModal('2ª via de boleto')">
+            <a href="#whatsapp" data-wa-topic="2ª via de boleto" target="_blank" rel="noopener noreferrer" class="quick-item" onclick="prepareWhatsAppLink(this, '2ª via de boleto')">
               <div class="quick-item-left">
                 <div class="icon-box">
                   <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -1030,9 +1032,9 @@
                 </div>
               </div>
               <svg class="icon quick-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
+            </a>
 
-            <button type="button" class="quick-item" onclick="openWhatsAppModal('Quitar contrato')">
+            <a href="#whatsapp" data-wa-topic="Quitar contrato" target="_blank" rel="noopener noreferrer" class="quick-item" onclick="prepareWhatsAppLink(this, 'Quitar contrato')">
               <div class="quick-item-left">
                 <div class="icon-box">
                   <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
@@ -1043,9 +1045,9 @@
                 </div>
               </div>
               <svg class="icon quick-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
+            </a>
 
-            <button type="button" class="quick-item" onclick="openWhatsAppModal('Adiantar parcela')">
+            <a href="#whatsapp" data-wa-topic="Adiantar parcela" target="_blank" rel="noopener noreferrer" class="quick-item" onclick="prepareWhatsAppLink(this, 'Adiantar parcela')">
               <div class="quick-item-left">
                 <div class="icon-box">
                   <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1056,7 +1058,7 @@
                 </div>
               </div>
               <svg class="icon quick-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
+            </a>
           </div>
 
           <div class="quick-footer">
@@ -1094,7 +1096,7 @@
                 <li><svg class="icon" style="color:var(--sky);margin-top:3px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Regularização de parcelas em atraso</span></li>
               </ul>
             </div>
-            <button type="button" class="btn card-cta" onclick="openWhatsAppModal('2ª via de boleto')">Emitir 2ª Via no WhatsApp →</button>
+            <a href="#whatsapp" data-wa-topic="2ª via de boleto" target="_blank" rel="noopener noreferrer" class="btn card-cta" onclick="prepareWhatsAppLink(this, '2ª via de boleto')">Emitir 2ª Via no WhatsApp →</a>
           </article>
 
           <article class="card">
@@ -1114,7 +1116,7 @@
                 <li><svg class="icon" style="color:var(--sky);margin-top:3px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Liberação e baixa com rapidez</span></li>
               </ul>
             </div>
-            <button type="button" class="btn card-cta" onclick="openWhatsAppModal('Quitar contrato')">Simular Quitação no WhatsApp →</button>
+            <a href="#whatsapp" data-wa-topic="Quitar contrato" target="_blank" rel="noopener noreferrer" class="btn card-cta" onclick="prepareWhatsAppLink(this, 'Quitar contrato')">Simular Quitação no WhatsApp →</a>
           </article>
 
           <article class="card">
@@ -1134,7 +1136,7 @@
                 <li><svg class="icon" style="color:var(--sky);margin-top:3px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Alívio nas contas mensais</span></li>
               </ul>
             </div>
-            <button type="button" class="btn card-cta" onclick="openWhatsAppModal('Adiantar parcela')">Adiantar Parcela no WhatsApp →</button>
+            <a href="#whatsapp" data-wa-topic="Adiantar parcela" target="_blank" rel="noopener noreferrer" class="btn card-cta" onclick="prepareWhatsAppLink(this, 'Adiantar parcela')">Adiantar Parcela no WhatsApp →</a>
           </article>
         </div>
       </div>
@@ -1167,10 +1169,10 @@
           </div>
 
           <div style="margin-top:32px;">
-            <button type="button" class="btn btn-primary" onclick="openWhatsAppModal('Falar com consultor')">
+            <a href="#whatsapp" data-wa-topic="Falar com consultor" target="_blank" rel="noopener noreferrer" class="btn btn-primary" onclick="prepareWhatsAppLink(this, 'Falar com consultor')">
               <span>Falar com um consultor agora</span>
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
+            </a>
           </div>
         </div>
 
@@ -1250,10 +1252,10 @@
           <h2 style="margin-top:10px;font-size:clamp(1.85rem,3vw,2.35rem);">Perguntas frequentes.</h2>
           <p style="margin-top:14px;">Respostas claras para você entender o funcionamento da emissão de 2ª via, antecipação e quitação.</p>
           <div style="margin-top:28px;">
-            <button type="button" class="btn btn-outline" onclick="openWhatsAppModal('Tirar dúvida')">
+            <a href="#whatsapp" data-wa-topic="Tirar dúvida" target="_blank" rel="noopener noreferrer" class="btn btn-outline" onclick="prepareWhatsAppLink(this, 'Tirar dúvida')">
               <span>Tirar dúvida pelo WhatsApp</span>
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
+            </a>
           </div>
         </div>
 
@@ -1356,16 +1358,16 @@
         <div>
           <div class="footer-title">Serviços rápidos</div>
           <ul class="footer-links">
-            <li><button type="button" onclick="openWhatsAppModal('2ª via de boleto')">2ª via de boleto</button></li>
-            <li><button type="button" onclick="openWhatsAppModal('Quitar contrato')">Quitar contrato</button></li>
-            <li><button type="button" onclick="openWhatsAppModal('Adiantar parcela')">Adiantar parcela</button></li>
+            <li><a href="#whatsapp" data-wa-topic="2ª via de boleto" target="_blank" rel="noopener noreferrer" onclick="prepareWhatsAppLink(this, '2ª via de boleto')">2ª via de boleto</a></li>
+            <li><a href="#whatsapp" data-wa-topic="Quitar contrato" target="_blank" rel="noopener noreferrer" onclick="prepareWhatsAppLink(this, 'Quitar contrato')">Quitar contrato</a></li>
+            <li><a href="#whatsapp" data-wa-topic="Adiantar parcela" target="_blank" rel="noopener noreferrer" onclick="prepareWhatsAppLink(this, 'Adiantar parcela')">Adiantar parcela</a></li>
           </ul>
         </div>
 
         <div>
           <div class="footer-title">Atendimento</div>
           <div class="footer-links">
-            <button type="button" style="color:var(--sky);font-weight:500;" onclick="openWhatsAppModal('Atendimento WhatsApp')">Pedir pelo WhatsApp →</button>
+            <a href="#whatsapp" data-wa-topic="Atendimento WhatsApp" target="_blank" rel="noopener noreferrer" style="color:var(--sky);font-weight:500;" onclick="prepareWhatsAppLink(this, 'Atendimento WhatsApp')">Pedir pelo WhatsApp →</a>
             <span>Segunda a sexta · Atendimento online</span>
           </div>
         </div>
@@ -1383,64 +1385,13 @@
   </footer>
 
   <!-- Floating WhatsApp Button -->
-  <button type="button" class="wa-float" onclick="openWhatsAppModal('Atendimento WhatsApp')" aria-label="Fale conosco pelo WhatsApp">
-    <svg class="icon-md" style="color:var(--sky-soft);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <a href="#whatsapp" data-wa-topic="Atendimento WhatsApp" target="_blank" rel="noopener noreferrer" class="wa-float" onclick="prepareWhatsAppLink(this, 'Atendimento WhatsApp')" aria-label="Fale conosco pelo WhatsApp">
+    <svg class="icon-md" style="color:#ffffff;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
     <div style="text-align:left;line-height:1.25;">
-      <strong style="display:block;font-size:12px;">Fale conosco</strong>
-      <span style="display:block;font-size:11px;color:#bae6fd;">WhatsApp</span>
+      <strong style="display:block;font-size:12px;color:#ffffff;">Fale conosco</strong>
+      <span style="display:block;font-size:11px;color:#dcfce7;">WhatsApp</span>
     </div>
-  </button>
-
-  <!-- WhatsApp Assistant Modal -->
-  <div id="wa-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title">
-    <div class="modal">
-      <div class="modal-header">
-        <div>
-          <p class="kicker">Atendimento online</p>
-          <h3 id="wa-modal-title" style="margin-top:4px;font-size:20px;">Iniciar conversa no WhatsApp</h3>
-        </div>
-        <button type="button" class="modal-close" aria-label="Fechar janela" onclick="closeWhatsAppModal()">✕</button>
-      </div>
-
-      <div style="margin-top:20px;">
-        <div class="field" style="margin-bottom:16px;">
-          <label for="modal-name">Seu nome</label>
-          <input id="modal-name" type="text" placeholder="Digite seu nome completo" oninput="updateWhatsAppPreview()" />
-        </div>
-
-        <div class="field" style="margin-bottom:16px;">
-          <label for="modal-topic">Assunto do atendimento</label>
-          <select id="modal-topic" onchange="updateWhatsAppPreview()">
-            <option value="2ª via de boleto">2ª via de boleto</option>
-            <option value="Quitar contrato">Quitar contrato</option>
-            <option value="Adiantar parcela">Adiantar parcela</option>
-            <option value="Tirar dúvida">Tirar dúvida</option>
-            <option value="Atendimento geral">Atendimento geral</option>
-            <option value="Falar com consultor">Falar com consultor</option>
-            <option value="Atendimento rápido">Atendimento rápido</option>
-            <option value="Atendimento WhatsApp">Atendimento WhatsApp</option>
-            <option value="Dúvidas sobre meu contrato">Dúvidas sobre meu contrato</option>
-          </select>
-        </div>
-
-        <div class="preview-box">
-          <div class="preview-top">
-            <span>Mensagem preparada</span>
-            <button type="button" id="copy-btn" class="copy-btn" onclick="copyPreparedMessage()">Copiar texto</button>
-          </div>
-          <p id="preview-text" style="margin-top:8px;font-size:14px;color:#e2e8f0;"></p>
-        </div>
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" class="btn btn-outline btn-sm" onclick="closeWhatsAppModal()">Fechar</button>
-        <a id="wa-launch-link" href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-          <span>Abrir no WhatsApp</span>
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-  </div>
+  </a>
 
   <!-- Legal Modal -->
   <div id="legal-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
@@ -1457,6 +1408,7 @@
   </div>
 
   <script>
+    // ALTERE O NÚMERO DO WHATSAPP APENAS AQUI (código do país + DDD + número, somente dígitos)
     var WHATSAPP_NUMBER = '5516988091388';
 
     function toggleFaq(button) {
@@ -1503,46 +1455,35 @@
         return;
       }
       err.style.display = 'none';
-      openWhatsAppModal(topic, name);
+      goToWhatsApp(topic, name);
     }
 
     function buildMessage(name, topic) {
       var clean = (name || '').trim();
       var greeting = clean ? 'Olá! Meu nome é ' + clean + '.' : 'Olá!';
-      return greeting + ' Gostaria de atendimento sobre: ' + topic + '.';
+      return greeting + ' Gostaria de atendimento sobre: ' + (topic || 'Atendimento geral') + '.';
     }
 
-    function updateWhatsAppPreview() {
-      var name = document.getElementById('modal-name').value;
-      var topic = document.getElementById('modal-topic').value;
-      var msg = buildMessage(name, topic);
-      document.getElementById('preview-text').textContent = msg;
-      document.getElementById('wa-launch-link').href =
-        'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
-      document.getElementById('copy-btn').textContent = 'Copiar texto';
+    function buildWhatsAppUrl(topic, prefillName) {
+      var mainNameEl = document.getElementById('customer-name');
+      var mainName = mainNameEl ? mainNameEl.value.trim() : '';
+      var msg = buildMessage(prefillName || mainName, topic);
+      return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
     }
 
-    function openWhatsAppModal(topic, prefillName) {
-      var mainName = document.getElementById('customer-name').value.trim();
-      document.getElementById('modal-name').value = prefillName || mainName || '';
-      var select = document.getElementById('modal-topic');
-      select.value = topic || 'Atendimento geral';
-      if (!select.value) select.value = 'Atendimento geral';
-      updateWhatsAppPreview();
-      document.getElementById('wa-modal').classList.add('open');
+    function prepareWhatsAppLink(anchor, topic) {
+      anchor.href = buildWhatsAppUrl(topic);
     }
 
-    function closeWhatsAppModal() {
-      document.getElementById('wa-modal').classList.remove('open');
-    }
-
-    function copyPreparedMessage() {
-      var text = document.getElementById('preview-text').textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          document.getElementById('copy-btn').textContent = 'Copiada';
-        });
-      }
+    function goToWhatsApp(topic, prefillName) {
+      var link = document.createElement('a');
+      link.href = buildWhatsAppUrl(topic, prefillName);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }
 
     function openLegalModal(type) {
@@ -1568,10 +1509,17 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        closeWhatsAppModal();
         closeLegalModal();
       }
     });
+
+    function syncWhatsAppLinks() {
+      document.querySelectorAll('[data-wa-topic]').forEach(function (anchor) {
+        anchor.href = buildWhatsAppUrl(anchor.getAttribute('data-wa-topic'));
+      });
+    }
+
+    syncWhatsAppLinks();
   </script>
 </body>
 </html>
